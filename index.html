@@ -3,550 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio – UX Designer</title>
+<title>Vaishnavi Thite - Sr Designer</title>
+<meta name="description" content="Vaishnavi Thite is a Sr Product &amp; UX Designer in Hyderabad working on enterprise product design, UX research, design systems and AI-enabled UX.">
+<link rel="canonical" href="https://vaishnavi-thite.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vaishnavi Thite">
+<meta property="og:title" content="Vaishnavi Thite - Sr Designer">
+<meta property="og:description" content="Enterprise product design, UX research, design systems and AI-enabled UX.">
+<meta property="og:url" content="https://vaishnavi-thite.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --ink: #1a1814;
-    --ink-2: #4a4843;
-    --ink-3: #8a8880;
-    --paper: #f5f2eb;
-    --paper-2: #edeae0;
-    --accent: #b85c30;
-    --accent-light: #f0e8e0;
-    --teal: #1d7a6b;
-    --teal-light: #e1f0ee;
-    --serif: 'DM Serif Display', Georgia, serif;
-    --sans: 'DM Sans', system-ui, sans-serif;
-  }
-
-  body {
-    font-family: var(--sans);
-    background: var(--paper);
-    color: var(--ink);
-    min-height: 100vh;
-    line-height: 1.6;
-  }
-
-  /* NAV */
-  nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.25rem 3rem;
-    border-bottom: 1px solid rgba(26,24,20,0.1);
-    position: sticky;
-    top: 0;
-    background: var(--paper);
-    z-index: 100;
-  }
-  .nav-logo {
-    font-family: var(--serif);
-    font-size: 1.1rem;
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .nav-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-  }
-  .nav-links a {
-    font-size: 0.85rem;
-    font-weight: 400;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--ink-2);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--accent); }
-
-  /* HERO */
-  .hero {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 88vh;
-    padding: 0 3rem;
-    gap: 4rem;
-    align-items: center;
-  }
-  .hero-text { padding: 4rem 0; }
-  .hero-eyebrow {
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .hero-eyebrow::before {
-    content: '';
-    display: block;
-    width: 2rem;
-    height: 1px;
-    background: var(--accent);
-  }
-  h1 {
-    font-family: var(--serif);
-    font-size: clamp(2.8rem, 5vw, 4.2rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    margin-bottom: 1.5rem;
-  }
-  h1 em {
-    font-style: italic;
-    color: var(--accent);
-  }
-  .hero-desc {
-    font-size: 1.05rem;
-    color: var(--ink-2);
-    max-width: 42ch;
-    margin-bottom: 2.5rem;
-    font-weight: 300;
-    line-height: 1.8;
-  }
-  .hero-ctas {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  .btn-primary {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 0.75rem 1.75rem;
-    font-family: var(--sans);
-    font-size: 0.9rem;
-    font-weight: 500;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-    transition: background 0.2s, transform 0.15s;
-    letter-spacing: 0.02em;
-  }
-  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
-  .btn-secondary {
-    background: transparent;
-    color: var(--ink);
-    padding: 0.75rem 1.75rem;
-    font-family: var(--sans);
-    font-size: 0.9rem;
-    font-weight: 400;
-    border: 1px solid rgba(26,24,20,0.25);
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* HERO RIGHT — abstract visual */
-  .hero-visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    position: relative;
-  }
-  .hero-canvas {
-    width: 100%;
-    max-width: 480px;
-    aspect-ratio: 4/5;
-    background: var(--paper-2);
-    border: 1px solid rgba(26,24,20,0.1);
-    position: relative;
-    overflow: hidden;
-  }
-  .canvas-label {
-    position: absolute;
-    top: 1.5rem;
-    left: 1.5rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-  }
-  .canvas-stat {
-    position: absolute;
-    bottom: 2rem;
-    right: 2rem;
-    text-align: right;
-  }
-  .canvas-stat-num {
-    font-family: var(--serif);
-    font-size: 3.5rem;
-    color: var(--ink);
-    line-height: 1;
-    display: block;
-  }
-  .canvas-stat-label {
-    font-size: 0.75rem;
-    color: var(--ink-3);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .canvas-tags {
-    position: absolute;
-    top: 3.5rem;
-    left: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .tag {
-    display: inline-block;
-    padding: 0.3rem 0.75rem;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .tag-coral { background: var(--accent-light); color: var(--accent); }
-  .tag-teal  { background: var(--teal-light); color: var(--teal); }
-  .tag-ink   { background: rgba(26,24,20,0.07); color: var(--ink-2); }
-  .canvas-divider {
-    position: absolute;
-    left: 1.5rem;
-    right: 1.5rem;
-    top: 50%;
-    height: 1px;
-    background: rgba(26,24,20,0.1);
-  }
-  .canvas-methods {
-    position: absolute;
-    left: 1.5rem;
-    bottom: 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-  .method-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.78rem;
-    color: var(--ink-2);
-  }
-  .method-bar {
-    height: 3px;
-    background: var(--accent);
-    opacity: 0.5;
-  }
-
-  /* SECTION SHARED */
-  section { padding: 5rem 3rem; }
-  .section-label {
-    font-size: 0.72rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-bottom: 3rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: rgba(26,24,20,0.12);
-  }
-  h2 {
-    font-family: var(--serif);
-    font-size: clamp(2rem, 3.5vw, 3rem);
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-  }
-
-  /* CASE STUDIES */
-  .case-intro {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 4rem;
-    margin-bottom: 4rem;
-    align-items: start;
-  }
-  .case-intro-text { color: var(--ink-2); font-weight: 300; line-height: 1.8; }
-  .cases-grid { display: flex; flex-direction: column; gap: 2px; }
-
-  .case-card {
-    background: var(--paper-2);
-    border: 1px solid rgba(26,24,20,0.08);
-    overflow: hidden;
-    transition: border-color 0.3s;
-    cursor: pointer;
-  }
-  .case-card:hover { border-color: rgba(26,24,20,0.3); }
-  .case-card-header {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    padding: 1.75rem 2rem;
-    gap: 1.5rem;
-  }
-  .case-num {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1.4rem;
-    color: var(--ink-3);
-    min-width: 2rem;
-  }
-  .case-title-block {}
-  .case-role-tag {
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.25rem 0.6rem;
-    margin-bottom: 0.4rem;
-    display: inline-block;
-  }
-  .case-card-title {
-    font-family: var(--serif);
-    font-size: 1.35rem;
-    line-height: 1.2;
-    color: var(--ink);
-    margin-bottom: 0.25rem;
-  }
-  .case-card-sub {
-    font-size: 0.82rem;
-    color: var(--ink-3);
-    font-weight: 300;
-  }
-  .case-expand {
-    width: 36px;
-    height: 36px;
-    border: 1px solid rgba(26,24,20,0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    color: var(--ink-2);
-    transition: all 0.2s;
-    flex-shrink: 0;
-  }
-  .case-card:hover .case-expand { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-
-  .case-body {
-    display: none;
-    padding: 0 2rem 2rem;
-    border-top: 1px solid rgba(26,24,20,0.08);
-  }
-  .case-body.open { display: block; }
-
-  .four-r {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: rgba(26,24,20,0.1);
-    margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-  .r-block {
-    background: var(--paper);
-    padding: 1.25rem;
-  }
-  .r-label {
-    font-size: 0.68rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.5rem;
-  }
-  .r-text {
-    font-size: 0.85rem;
-    color: var(--ink-2);
-    line-height: 1.6;
-  }
-  .methods-used {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    margin-top: 1rem;
-  }
-  .method-pill {
-    padding: 0.25rem 0.75rem;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    border: 1px solid rgba(26,24,20,0.2);
-    color: var(--ink-2);
-  }
-  .case-outcome {
-    margin-top: 1.25rem;
-    padding: 1rem 1.25rem;
-    background: var(--teal-light);
-    border-left: 3px solid var(--teal);
-    font-size: 0.88rem;
-    color: var(--teal);
-    font-weight: 500;
-  }
-
-  /* ABOUT */
-  .about-section {
-    background: var(--ink);
-    color: var(--paper);
-  }
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-    align-items: center;
-  }
-  .about-section .section-label { color: rgba(245,242,235,0.4); }
-  .about-section .section-label::after { background: rgba(245,242,235,0.15); }
-  .about-section h2 { color: var(--paper); }
-  .about-text { color: rgba(245,242,235,0.75); font-weight: 300; line-height: 1.85; margin-top: 1.5rem; }
-  .target-roles {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-  .role-item {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid rgba(245,242,235,0.12);
-    transition: border-color 0.2s;
-  }
-  .role-item:hover { border-color: rgba(245,242,235,0.35); }
-  .role-dot {
-    width: 8px; height: 8px;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
-  .role-name { font-size: 0.9rem; font-weight: 500; color: var(--paper); }
-  .role-co { font-size: 0.8rem; color: rgba(245,242,235,0.45); margin-top: 0.15rem; }
-
-  /* RESEARCH PHILOSOPHY */
-  .phil-section { background: var(--paper-2); }
-  .phil-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: rgba(26,24,20,0.1);
-    margin-top: 3rem;
-  }
-  .phil-block {
-    background: var(--paper-2);
-    padding: 2rem;
-  }
-  .phil-num {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 2.5rem;
-    color: rgba(26,24,20,0.1);
-    line-height: 1;
-    margin-bottom: 1rem;
-  }
-  .phil-title {
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    margin-bottom: 0.75rem;
-    color: var(--ink);
-  }
-  .phil-text { font-size: 0.85rem; color: var(--ink-2); line-height: 1.75; font-weight: 300; }
-
-  /* CONTACT */
-  .contact-section {
-    text-align: center;
-    padding: 6rem 3rem;
-  }
-  .contact-eyebrow {
-    font-size: 0.72rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-bottom: 1.5rem;
-  }
-  .contact-section h2 { margin-bottom: 1rem; }
-  .contact-sub { color: var(--ink-2); font-weight: 300; margin-bottom: 2.5rem; }
-  .contact-email {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1.5rem;
-    color: var(--accent);
-    text-decoration: none;
-    display: inline-block;
-    border-bottom: 1px solid var(--accent);
-    padding-bottom: 2px;
-  }
-
-  /* FOOTER */
-  footer {
-    border-top: 1px solid rgba(26,24,20,0.1);
-    padding: 1.5rem 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.78rem;
-    color: var(--ink-3);
-  }
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<nav>
-  <a href="#" class="nav-logo">Your Name</a>
+<nav aria-label="Main">
+  <a href="index.html" class="nav-logo">Vaishnavi Thite</a>
   <ul class="nav-links">
     <li><a href="#work">Work</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="#philosophy">Approach</a></li>
+    <li><a href="#approach">Approach</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
+<main>
+
 <!-- HERO -->
-<section class="hero" style="padding-top:0; padding-bottom:0;">
+<section class="hero">
   <div class="hero-text">
-    <p class="hero-eyebrow">UX Designer → UX Researcher</p>
-    <h1>Research-led design from <em>atoms to interfaces</em></h1>
-    <p class="hero-desc">5 years shaping complex enterprise experiences at Micron Technology. Now bringing rigorous mixed-methods research to human-centered problems at scale.</p>
+    <p class="hero-eyebrow">Senior Product Designer</p>
+    <h1>Enterprise product design, from <em>research to release</em></h1>
+    <p class="hero-desc">I design complex enterprise workflows and data-intensive applications, build design-system foundations with Engineering, and bring the same UX principles to AI and agentic experiences.</p>
     <div class="hero-ctas">
       <a href="#work" class="btn-primary">View case studies</a>
       <a href="#contact" class="btn-secondary">Get in touch</a>
     </div>
   </div>
-  <div class="hero-visual">
+  <div class="hero-visual" aria-hidden="true">
     <div class="hero-canvas">
-      <span class="canvas-label">Research practice</span>
+      <span class="canvas-label">Practice</span>
       <div class="canvas-tags">
-        <span class="tag tag-coral">UX Research</span>
-        <span class="tag tag-teal">Service Design</span>
-        <span class="tag tag-ink">Enterprise UX</span>
-        <span class="tag tag-ink">Mixed Methods</span>
+        <span class="tag tag-coral">Enterprise UX</span>
+        <span class="tag tag-teal">UX Research</span>
+        <span class="tag tag-ink">Design Systems</span>
+        <span class="tag tag-ink">AI-enabled UX</span>
       </div>
       <div class="canvas-divider"></div>
-      <div class="canvas-methods">
-        <div class="method-row">
-          <div class="method-bar" style="width:60px;"></div>
-          Contextual inquiry
-        </div>
-        <div class="method-row">
-          <div class="method-bar" style="width:44px; background:var(--teal);"></div>
-          Usability testing
-        </div>
-        <div class="method-row">
-          <div class="method-bar" style="width:32px; opacity:0.35;"></div>
-          Survey design
-        </div>
-        <div class="method-row">
-          <div class="method-bar" style="width:50px; opacity:0.5;"></div>
-          Journey mapping
-        </div>
-      </div>
+      <ul class="canvas-methods">
+        <li class="method-row"><span class="method-bar method-bar--a"></span>Workflow mapping</li>
+        <li class="method-row"><span class="method-bar method-bar--b"></span>Mixed-method research</li>
+        <li class="method-row"><span class="method-bar method-bar--c"></span>Information architecture</li>
+        <li class="method-row"><span class="method-bar method-bar--d"></span>Design-to-code</li>
+      </ul>
       <div class="canvas-stat">
-        <span class="canvas-stat-num">3+</span>
+        <span class="canvas-stat-num">04</span>
         <span class="canvas-stat-label">Case studies</span>
       </div>
     </div>
@@ -557,131 +70,67 @@
 <section id="work">
   <div class="case-intro">
     <h2>Selected work</h2>
-    <p class="case-intro-text">Each case study follows the same honest structure: the messy reality of the problem, why I chose the methods I did, what we learned that surprised us, and what I'd do differently. Because research is never a straight line.</p>
+    <p class="case-intro-text">Selected projects from my enterprise product work at Micron Technology. Product names are generalised and internal details are left out. Each page covers the problem, my role, how I worked, and what shipped.</p>
   </div>
-  <div class="cases-grid">
+  <ul class="cases-grid">
 
-    <!-- CASE 1 -->
-    <div class="case-card" onclick="toggleCase(this)">
-      <div class="case-card-header">
-        <span class="case-num">01</span>
-        <div class="case-title-block">
-          <span class="case-role-tag tag tag-coral">UXR / Systems</span>
-          <h3 class="case-card-title">Why engineers abandoned a $2M internal tool</h3>
-          <p class="case-card-sub">Micron Technology · 2023 · Contextual inquiry + log analysis</p>
+    <li>
+      <a class="case-card" href="case-studies/capital-planning-workflow-platform.html">
+        <div class="case-card-header">
+          <span class="case-num">01</span>
+          <div>
+            <span class="case-role-tag tag tag-coral">Product Design</span>
+            <h3 class="case-card-title">Capital Planning Workflow Platform</h3>
+            <p class="case-card-sub">Enterprise Product Design · Complex Workflows · Shipped</p>
+          </div>
+          <span class="case-expand" aria-hidden="true">→</span>
         </div>
-        <div class="case-expand">+</div>
-      </div>
-      <div class="case-body">
-        <div class="four-r">
-          <div class="r-block">
-            <p class="r-label">Reality</p>
-            <p class="r-text">A critical workflow tool had 70% drop-off in the first week post-launch. Stakeholders assumed it was a training problem. It wasn't.</p>
-          </div>
-          <div class="r-block">
-            <p class="r-label">Research</p>
-            <p class="r-text">I chose contextual inquiry over surveys — in a cleanroom environment, what engineers say they do and what they actually do are completely different things.</p>
-          </div>
-          <div class="r-block">
-            <p class="r-label">Reveal</p>
-            <p class="r-text">The tool interrupted a cognitive "checklist rhythm" engineers had developed over years. It wasn't a feature gap — it was a mental model mismatch.</p>
-          </div>
-          <div class="r-block">
-            <p class="r-label">Result</p>
-            <p class="r-text">Redesigned onboarding flow. 58% improvement in 30-day retention. If I had more time: longitudinal study on habit formation.</p>
-          </div>
-        </div>
-        <div class="methods-used">
-          <span class="method-pill">Contextual inquiry</span>
-          <span class="method-pill">Log analysis</span>
-          <span class="method-pill">Cognitive walkthrough</span>
-          <span class="method-pill">Stakeholder interviews</span>
-        </div>
-        <div class="case-outcome">Outcome: 58% retention uplift · Featured in internal engineering all-hands · Design adopted across 3 product lines</div>
-      </div>
-    </div>
+      </a>
+    </li>
 
-    <!-- CASE 2 -->
-    <div class="case-card" onclick="toggleCase(this)">
-      <div class="case-card-header">
-        <span class="case-num">02</span>
-        <div class="case-title-block">
-          <span class="case-role-tag tag tag-teal">Service Design</span>
-          <h3 class="case-card-title">Mapping the invisible: fab technician onboarding across 4 sites</h3>
-          <p class="case-card-sub">Micron Technology · 2022 · Service blueprint + shadowing</p>
+    <li>
+      <a class="case-card" href="case-studies/enterprise-design-system.html">
+        <div class="case-card-header">
+          <span class="case-num">02</span>
+          <div>
+            <span class="case-role-tag tag tag-teal">Design Systems</span>
+            <h3 class="case-card-title">Enterprise Design System &amp; Design-to-Code</h3>
+            <p class="case-card-sub">Design Systems · Developer Enablement · Implementation</p>
+          </div>
+          <span class="case-expand" aria-hidden="true">→</span>
         </div>
-        <div class="case-expand">+</div>
-      </div>
-      <div class="case-body">
-        <div class="four-r">
-          <div class="r-block">
-            <p class="r-label">Reality</p>
-            <p class="r-text">Onboarding took 3–9 weeks depending on site. No one knew why the variance existed. HR thought it was manager style. It was systemic.</p>
-          </div>
-          <div class="r-block">
-            <p class="r-label">Research</p>
-            <p class="r-text">4-site shadowing study + service blueprinting to expose backstage failures invisible to technicians themselves. Cross-functional interviews with HR, floor leads, and IT.</p>
-          </div>
-          <div class="r-block">
-            <p class="r-label">Reveal</p>
-            <p class="r-text">A single broken handoff between IT and floor leads caused 80% of the delay. It had existed for 6 years and nobody owned it — classic service gap.</p>
-          </div>
-          <div class="r-block">
-            <p class="r-label">Result</p>
-            <p class="r-text">Onboarding standardized to 2.5 weeks. Process co-designed with ops leads. Rollout to 2 additional sites underway.</p>
-          </div>
-        </div>
-        <div class="methods-used">
-          <span class="method-pill">Service blueprinting</span>
-          <span class="method-pill">Shadowing</span>
-          <span class="method-pill">Journey mapping</span>
-          <span class="method-pill">Root cause analysis</span>
-        </div>
-        <div class="case-outcome">Outcome: Onboarding cut from avg 6wks → 2.5wks · $340K estimated annual savings · Blueprint adopted as org standard</div>
-      </div>
-    </div>
+      </a>
+    </li>
 
-    <!-- CASE 3 -->
-    <div class="case-card" onclick="toggleCase(this)">
-      <div class="case-card-header">
-        <span class="case-num">03</span>
-        <div class="case-title-block">
-          <span class="case-role-tag tag tag-ink">Mixed Methods</span>
-          <h3 class="case-card-title">Designing under constraint: safety-critical UI for non-technical operators</h3>
-          <p class="case-card-sub">Micron Technology · 2021–22 · Mixed methods longitudinal study</p>
+    <li>
+      <a class="case-card" href="case-studies/manufacturing-operations-platform.html">
+        <div class="case-card-header">
+          <span class="case-num">03</span>
+          <div>
+            <span class="case-role-tag tag tag-ink">Operational UX</span>
+            <h3 class="case-card-title">Manufacturing Operations Platform</h3>
+            <p class="case-card-sub">Workflow Redesign · Product &amp; Engineering Partnership · Deployed</p>
+          </div>
+          <span class="case-expand" aria-hidden="true">→</span>
         </div>
-        <div class="case-expand">+</div>
-      </div>
-      <div class="case-body">
-        <div class="four-r">
-          <div class="r-block">
-            <p class="r-label">Reality</p>
-            <p class="r-text">A safety monitoring UI had a recurring "near-miss" error pattern. The assumption was user error. My job was to find out if the interface was the actual culprit.</p>
-          </div>
-          <div class="r-block">
-            <p class="r-label">Research</p>
-            <p class="r-text">Mixed-methods: error log analysis (quant), think-aloud usability sessions (qual), and a 6-week diary study because the problem only occurred under cognitive fatigue.</p>
-          </div>
-          <div class="r-block">
-            <p class="r-label">Reveal</p>
-            <p class="r-text">Two UI elements used identical visual weight for different urgency levels. Under fatigue, operators couldn't distinguish them. Classic signal detection failure — not user error.</p>
-          </div>
-          <div class="r-block">
-            <p class="r-label">Result</p>
-            <p class="r-text">Visual hierarchy redesign. Zero recurrence in 8-month post-launch monitoring period. Would add: biometric fatigue measurement in future studies.</p>
-          </div>
-        </div>
-        <div class="methods-used">
-          <span class="method-pill">Diary study</span>
-          <span class="method-pill">Think-aloud testing</span>
-          <span class="method-pill">Error log analysis</span>
-          <span class="method-pill">Heuristic evaluation</span>
-        </div>
-        <div class="case-outcome">Outcome: Zero error recurrence in 8-month window · Methodology adopted by safety team · Published in internal design systems guidelines</div>
-      </div>
-    </div>
+      </a>
+    </li>
 
-  </div>
+    <li>
+      <a class="case-card" href="case-studies/enterprise-ai-assistant-research.html">
+        <div class="case-card-header">
+          <span class="case-num">04</span>
+          <div>
+            <span class="case-role-tag tag tag-coral">UX Research &amp; AI</span>
+            <h3 class="case-card-title">Enterprise AI Assistant Research</h3>
+            <p class="case-card-sub">Mixed-Method Research · Conversational AI · Adoption</p>
+          </div>
+          <span class="case-expand" aria-hidden="true">→</span>
+        </div>
+      </a>
+    </li>
+
+  </ul>
 </section>
 
 <!-- ABOUT -->
@@ -689,57 +138,58 @@
   <div class="about-grid">
     <div>
       <p class="section-label">About</p>
-      <h2>Designing for humans in the most complex environments on earth</h2>
-      <p class="about-text">At Micron, I learned that the hardest design problems aren't about interfaces — they're about systems, mental models, and the invisible processes that shape human behavior. I'm now looking to bring that rigour to teams who care as deeply about the question as the answer.</p>
+      <h2>From user problems to shipped enterprise products</h2>
+      <p class="about-text">My work has moved from researching user problems, to designing complex enterprise workflows and data-intensive applications, to collaborating with Engineering through implementation, to building reusable design-system foundations, and now to applying the same UX principles to AI and agentic experiences.</p>
+      <p class="about-text">I'm based in Hyderabad and was a founding-team member of an IT UX Centre of Excellence at Micron Technology.</p>
     </div>
     <div>
-      <p style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(245,242,235,0.4); margin-bottom:1.5rem;">Target roles · 2025</p>
-      <div class="target-roles">
-        <div class="role-item">
-          <div class="role-dot"></div>
+      <p class="about-list-label">Experience &amp; education</p>
+      <ul class="experience-list">
+        <li class="role-item">
+          <span class="role-dot"></span>
           <div>
-            <p class="role-name">UX Researcher</p>
-            <p class="role-co">Google · Mixed methods · Enterprise / internal tools</p>
+            <p class="role-name">Micron Technology</p>
+            <p class="role-co">UX Designer II since Mar 2025 · UX Designer I from Jul 2023</p>
           </div>
-        </div>
-        <div class="role-item">
-          <div class="role-dot" style="background:var(--teal);"></div>
+        </li>
+        <li class="role-item">
+          <span class="role-dot role-dot--teal"></span>
           <div>
-            <p class="role-name">Service Designer</p>
-            <p class="role-co">Google · Org design · Complex systems</p>
+            <p class="role-name">Zoho Corporation R&amp;D</p>
+            <p class="role-co">Industrial &amp; design research intern · 2022–23</p>
           </div>
-        </div>
-        <div class="role-item">
-          <div class="role-dot" style="background:rgba(245,242,235,0.5);"></div>
+        </li>
+        <li class="role-item">
+          <span class="role-dot role-dot--muted"></span>
           <div>
-            <p class="role-name">UX Designer</p>
-            <p class="role-co">Google · Enterprise UX · Workspace / Cloud</p>
+            <p class="role-name">Woxsen University</p>
+            <p class="role-co">B.Des, Product Design · 2019–2023</p>
           </div>
-        </div>
-      </div>
+        </li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- RESEARCH PHILOSOPHY -->
-<section class="phil-section" id="philosophy">
-  <p class="section-label">Research approach</p>
-  <h2 style="max-width:20ch;">How I think about the work</h2>
+<!-- APPROACH -->
+<section class="phil-section" id="approach">
+  <p class="section-label">Approach</p>
+  <h2>How I think about the work</h2>
   <div class="phil-grid">
     <div class="phil-block">
-      <p class="phil-num">01</p>
-      <h3 class="phil-title">Method choice is a research decision</h3>
-      <p class="phil-text">I pick methods based on what kind of uncertainty we're facing — not what's fastest. Surveys for "how many," contextual inquiry for "why in context," diary studies for "over time." I document my reasoning.</p>
+      <p class="phil-num" aria-hidden="true">01</p>
+      <h3 class="phil-title">Research-led decisions</h3>
+      <p class="phil-text">I start with how people actually work today: their workflows, workarounds and constraints. Design decisions trace back to what we learned in discovery, walkthroughs and research, not to assumptions.</p>
     </div>
     <div class="phil-block">
-      <p class="phil-num">02</p>
-      <h3 class="phil-title">Dead ends are data too</h3>
-      <p class="phil-text">Every case study I share includes something that didn't work. That's not weakness — that's intellectual honesty. The finding that surprised me is usually the most valuable one.</p>
+      <p class="phil-num" aria-hidden="true">02</p>
+      <h3 class="phil-title">Designing for implementation</h3>
+      <p class="phil-text">A design only matters once it ships. I work with Engineering from feasibility through release, keep Figma aligned with the coded components, and write guidance developers can build from.</p>
     </div>
     <div class="phil-block">
-      <p class="phil-num">03</p>
-      <h3 class="phil-title">Stakeholders are part of the system</h3>
-      <p class="phil-text">I've learned that research findings only change things if stakeholders are brought into the process — not just handed a report. I design research share-outs the same way I design products: for the user.</p>
+      <p class="phil-num" aria-hidden="true">03</p>
+      <h3 class="phil-title">Responsible, human-in-the-loop AI</h3>
+      <p class="phil-text">AI experiences need the same rigour as any other product. I design for relevance, trust and clear human oversight, so people stay in control of the decisions that matter.</p>
     </div>
   </div>
 </section>
@@ -747,33 +197,17 @@
 <!-- CONTACT -->
 <section class="contact-section" id="contact">
   <p class="contact-eyebrow">Open to conversations</p>
-  <h2>Let's talk research</h2>
-  <p class="contact-sub">Currently open to UXR, Service Design, and UX roles at Google and beyond.</p>
-  <a href="mailto:you@email.com" class="contact-email">you@email.com</a>
-  <div style="margin-top:2rem; display:flex; gap:1rem; justify-content:center;">
-    <a href="#" class="btn-secondary" style="font-size:0.82rem;">LinkedIn</a>
-    <a href="#" class="btn-secondary" style="font-size:0.82rem;">Read.cv</a>
-    <a href="#" class="btn-primary" style="font-size:0.82rem;">Download research brief</a>
-  </div>
+  <h2>Let's talk</h2>
+  <p class="contact-sub">Happy to talk about enterprise product design, design systems or AI-enabled UX.</p>
+  <a href="https://www.linkedin.com/in/vaishnavithitedesign" class="contact-link" rel="me noopener">Connect on LinkedIn</a>
 </section>
 
+</main>
+
 <footer>
-  <span>Your Name · UX Designer & Researcher</span>
-  <span>Micron Technology · 2019–2024</span>
+  <span>Vaishnavi Thite · Sr Product &amp; UX Designer</span>
+  <span>Hyderabad, India</span>
 </footer>
 
-<script>
-function toggleCase(card) {
-  const body = card.querySelector('.case-body');
-  const btn = card.querySelector('.case-expand');
-  const isOpen = body.classList.contains('open');
-  document.querySelectorAll('.case-body').forEach(b => b.classList.remove('open'));
-  document.querySelectorAll('.case-expand').forEach(b => b.textContent = '+');
-  if (!isOpen) {
-    body.classList.add('open');
-    btn.textContent = '−';
-  }
-}
-</script>
 </body>
 </html>
