@@ -477,7 +477,7 @@ h2 {
 section > * + .figure-grid { margin-top: 1.5rem; }
 section > .figure-grid + .figure-grid { margin-top: -1px; }
 section > .figure-grid + * { margin-top: 2.5rem; }
-.four-r + .phil-grid, .four-r + .section-label, .four-r + .case-intro, .phil-grid + .section-label, .phil-grid + .four-r, .page-note + .phil-grid { margin-top: 2.5rem; }
+.four-r + .phil-grid, .four-r + .section-label, .four-r + .case-intro, .phil-grid + .case-intro, .phil-grid + .section-label, .phil-grid + .four-r, .page-note + .phil-grid { margin-top: 2.5rem; }
 .page-note {
   max-width: 46rem;
   margin-top: 1.5rem;
@@ -667,3 +667,7 @@ footer {
 
 /* An intro block that ends a section needs no space below it. */
 section > .case-intro:last-child { margin-bottom: 0; }
+
+/* Links inside body copy */
+.case-intro-text a, .phil-text a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.case-intro-text a:hover, .phil-text a:hover { color: var(--ink); }
