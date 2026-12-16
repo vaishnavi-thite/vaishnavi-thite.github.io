@@ -664,3 +664,6 @@ footer {
     gap: 0.25rem;
   }
 }
+
+/* An intro block that ends a section needs no space below it. */
+section > .case-intro:last-child { margin-bottom: 0; }
