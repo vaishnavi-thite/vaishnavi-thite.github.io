@@ -935,5 +935,3 @@ section > .case-intro:last-child { margin-bottom: 0; }
 .kpi { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.1rem 1.25rem; background: var(--surface); }
 .kpi-num { font-family: var(--serif); font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1; color: var(--accent); }
 .kpi-label { font-size: 0.82rem; line-height: 1.45; color: var(--ink-2); }
-/* DRAFT ONLY: numbers still to be confirmed. Must be gone before publishing. */
-.ph { outline: 1.5px dashed var(--accent); outline-offset: 3px; border-radius: 4px; background: var(--accent-light); }
