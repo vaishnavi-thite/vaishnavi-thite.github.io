@@ -974,6 +974,7 @@ section > .case-intro:last-child { margin-bottom: 0; }
 .hero-canvas .canvas-divider { margin: 0.6rem 0 0.3rem; }
 .proof-grid { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; }
 .proof-num { display: block; font-family: var(--serif); font-size: clamp(1.9rem, 2.6vw, 2.4rem); line-height: 1; color: var(--ink); }
+.proof-lead { grid-column: 1 / -1; }
 .proof-label { display: block; margin-top: 0.4rem; font-size: 0.78rem; line-height: 1.45; color: var(--ink-2); }
 .tool-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .tool-chip { padding: 0.3rem 0.75rem; border: 1px solid rgba(var(--ink-rgb),0.15); border-radius: 999px; background: var(--surface); font-size: 0.75rem; color: var(--ink-2); }
