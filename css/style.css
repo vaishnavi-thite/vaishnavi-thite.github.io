@@ -985,9 +985,9 @@ section > .case-intro:last-child { margin-bottom: 0; }
 /* ===== Wafer background (home): drawn by js/site.js, blurred and kept faint behind the content ===== */
 .wafer-bg {
   position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%;
-  pointer-events: none; filter: blur(4px); opacity: 0.6;
+  pointer-events: none; filter: blur(4px); opacity: 0.4;
 }
-[data-theme="dark"] .wafer-bg { opacity: 0.8; }
+[data-theme="dark"] .wafer-bg { opacity: 0.55; }
 
 /* Die alignment marks on project tiles */
 .tile-cover::after {
