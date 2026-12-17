@@ -29,7 +29,7 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
 
@@ -354,7 +354,16 @@
   <h2>Let's talk</h2>
   <p class="contact-sub">Happy to talk about enterprise product design, design systems or AI-enabled UX.</p>
   <div class="contact-links">
-    <a href="mailto:vaishnavithite@gmail.com" class="contact-link">Email me</a>
+    <div class="email-menu">
+      <a href="mailto:vaishnavithite@hotmail.com" class="contact-link" id="email-me" aria-haspopup="true" aria-expanded="false" aria-controls="email-pop">Email me</a>
+      <div class="email-pop" id="email-pop" hidden>
+        <p class="email-pop-addr">vaishnavithite@hotmail.com</p>
+        <a href="mailto:vaishnavithite@hotmail.com">Email app</a>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=vaishnavithite@hotmail.com" target="_blank" rel="noopener noreferrer">Gmail</a>
+        <a href="https://outlook.live.com/mail/0/deeplink/compose?to=vaishnavithite@hotmail.com" target="_blank" rel="noopener noreferrer">Outlook</a>
+        <button type="button" class="email-copy" data-email="vaishnavithite@hotmail.com">Copy address</button>
+      </div>
+    </div>
     <a href="https://www.linkedin.com/in/vaishnavithitedesign" class="contact-link" target="_blank" rel="me noopener noreferrer">Connect on LinkedIn</a>
   </div>
 </section>
@@ -365,6 +374,6 @@
   <span>Vaishnavi Thite · Sr UI/UX Product Designer</span>
 </footer>
 
-<script src="js/site.js?v=7" defer></script>
+<script src="js/site.js?v=8" defer></script>
 </body>
 </html>

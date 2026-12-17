@@ -1065,3 +1065,20 @@ section > .photo-grid + * { margin-top: 2.5rem; }
 .kin-wall { fill: none; stroke: currentColor; stroke-width: 2; opacity: .35; }
 @media (max-width: 760px) { .kin-plan .kin-sub, .kin-plan .kin-s { display: none; } .kin-plan .kin-h { font-size: 46px; } }
 .h1-note { font-size: 0.4em; font-style: normal; font-weight: 400; color: var(--ink-3); white-space: nowrap; vertical-align: middle; }
+
+/* Email me: a small menu of ways to send an email */
+.email-menu { position: relative; display: inline-block; }
+.email-pop {
+  position: absolute; bottom: calc(100% + 0.75rem); left: 50%; transform: translateX(-50%); z-index: 20;
+  min-width: 15rem; padding: 0.5rem; display: flex; flex-direction: column; text-align: left;
+  background: var(--surface); border: 1px solid rgba(var(--ink-rgb), .12); border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .14);
+}
+.email-pop[hidden] { display: none; }
+.email-pop-addr { font-size: 0.78rem; color: var(--ink-3); padding: 0.4rem 0.75rem 0.6rem; border-bottom: 1px solid rgba(var(--ink-rgb), .08); margin-bottom: 0.25rem; }
+.email-pop a, .email-pop button {
+  font: inherit; font-size: 0.9rem; color: var(--ink); text-decoration: none; text-align: left;
+  background: none; border: 0; border-radius: 8px; padding: 0.55rem 0.75rem; cursor: pointer;
+}
+.email-pop a:hover, .email-pop button:hover, .email-pop a:focus-visible, .email-pop button:focus-visible { background: var(--accent-light); color: var(--accent); outline: none; }
+[data-theme="dark"] .email-pop { box-shadow: 0 12px 32px rgba(0, 0, 0, .5); }

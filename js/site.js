@@ -161,9 +161,43 @@
     update();
   }
 
+  /* ---------- Email me: choose an email app, Gmail, Outlook or copy the address ---------- */
+
+  function emailMenu() {
+    var btn = document.getElementById('email-me');
+    var pop = document.getElementById('email-pop');
+    if (!btn || !pop) return;
+    function close() { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = pop.hidden;
+      pop.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) pop.querySelector('a').focus();
+    });
+    document.addEventListener('click', function (e) { if (!pop.hidden && !e.target.closest('.email-menu')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { close(); btn.focus(); } });
+    Array.prototype.forEach.call(pop.querySelectorAll('a'), function (a) { a.addEventListener('click', function () { setTimeout(close, 0); }); });
+    var copy = pop.querySelector('.email-copy');
+    copy.addEventListener('click', function () {
+      var addr = copy.getAttribute('data-email');
+      function done() { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy address'; }, 1800); }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(addr).then(done, fallback);
+      else fallback();
+      function fallback() {
+        var t = document.createElement('textarea');
+        t.value = addr; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (err) { /* address stays visible to copy by hand */ }
+        t.remove();
+      }
+    });
+  }
+
   /* ---------- Start ---------- */
 
   if (document.querySelector('.hero')) waferBackground();
+  emailMenu();
 
   if (/\/(case-studies|projects)\//.test(location.pathname)) {
     progress();
