@@ -1275,3 +1275,6 @@ kbd {
   .mini-grid--stack .mini-title { font-size: 1.45rem; }
   .mini-grid--stack .mini-text { font-size: 0.9rem; }
 }
+/* Key phrases on the More enterprise work cards */
+.mini-text strong { font-weight: 600; color: var(--ink); background: linear-gradient(transparent 58%, color-mix(in srgb, var(--accent) 22%, transparent) 0); padding: 0 0.1em; }
+.mini-status strong { font-weight: 600; }
