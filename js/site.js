@@ -208,7 +208,7 @@
     ['projects/washing-machine-niche-market.html', 'Washing Machine for the Indian Niche Market', 'Product design · UI/UX · Field research'],
     ['projects/multi-activity-play-cube.html', 'Multi-Activity Play Cube', 'Toy design · Ages 1+ · 3D model'],
     ['projects/diva-light-design.html', 'Diva - Light Design', 'Light design · Metal & wood · Built by hand'],
-    ['projects/kiti-wood-exploration.html', 'Kiti (Swahili: seat) - Wood Exploration', 'Wood exploration · Pine & cord']
+    ['projects/kiti-wood-exploration.html', 'Kiti: Wood Exploration', 'Wood exploration · Pine & cord']
   ];
   var logo = document.querySelector('.nav-logo');
   var ROOT = logo ? (logo.getAttribute('href') || '').replace(/index\.html$/, '') : '';
