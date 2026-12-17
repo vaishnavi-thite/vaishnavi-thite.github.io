@@ -79,7 +79,7 @@
       ctx.fillStyle = 'rgba(' + colors.ink + ',' + (colors.dark ? 0.05 : 0.035) + ')';
       ctx.fill();
       ctx.clip();
-      var a = t / 9000;
+      var a = t / 20000;
       var sx = cx + Math.cos(a) * R, sy = cy + Math.sin(a) * R;
       var sheen = ctx.createLinearGradient(sx, sy, 2 * cx - sx, 2 * cy - sy);
       sheen.addColorStop(0, 'rgba(0,0,0,0)');
@@ -87,26 +87,26 @@
       sheen.addColorStop(0.5, colors.accent);
       sheen.addColorStop(0.58, colors.teal);
       sheen.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.globalAlpha = colors.dark ? 0.16 : 0.12;
+      ctx.globalAlpha = colors.dark ? 0.09 : 0.07;
       ctx.fillStyle = sheen;
       ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
       ctx.globalAlpha = 1;
 
       /* dies: a faint base, a probe trail walking the grid, and a few dies pulsing as they are tested */
-      var head = (t / 28) % (dies.length + 60);
+      var head = (t / 110) % (dies.length + 40);
       for (var k = 0; k < dies.length; k++) {
         var d = dies[k];
         ctx.fillStyle = 'rgba(' + colors.ink + ',' + (colors.dark ? 0.1 : 0.075) + ')';
         ctx.fillRect(d.x, d.y, DIE, DIE);
         var behind = head - k;
-        if (behind >= 0 && behind < 60) {
-          ctx.globalAlpha = (1 - behind / 60) * 0.9;
+        if (behind >= 0 && behind < 40) {
+          ctx.globalAlpha = (1 - behind / 40) * 0.35;
           ctx.fillStyle = colors.accent;
           ctx.fillRect(d.x, d.y, DIE, DIE);
           ctx.globalAlpha = 1;
         }
         if (d.seed > 0.93) {
-          ctx.globalAlpha = Math.max(0, Math.sin(t / 900 + d.seed * 60)) * 0.55;
+          ctx.globalAlpha = Math.max(0, Math.sin(t / 2200 + d.seed * 60)) * 0.25;
           ctx.fillStyle = d.seed > 0.965 ? colors.teal : colors.accent;
           ctx.fillRect(d.x, d.y, DIE, DIE);
           ctx.globalAlpha = 1;
