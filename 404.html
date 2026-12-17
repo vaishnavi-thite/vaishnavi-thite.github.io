@@ -20,16 +20,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
 <script>
-/* Light/dark theme: follows the system until the visitor picks one, then remembers it. */
+/* Light/dark theme: opens in light until the visitor picks dark, then remembers their choice. */
 (function () {
   var root = document.documentElement, saved = null;
-  try { saved = localStorage.getItem('theme'); } catch (e) {}
-  root.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  try { saved = localStorage.getItem('theme-choice'); localStorage.removeItem('theme'); } catch (e) {}
+  root.dataset.theme = saved === 'dark' ? 'dark' : 'light';
   document.addEventListener('click', function (e) {
     if (!e.target.closest('.theme-toggle')) return;
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) {}
+    try { localStorage.setItem('theme-choice', next); } catch (e) {}
   });
 })();
 </script>
