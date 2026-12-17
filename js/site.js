@@ -473,6 +473,39 @@
     });
   }
 
+  /* ---------- More enterprise work: cards pin and stack as you scroll, one at a time ---------- */
+
+  function stackCards() {
+    var list = document.querySelector('.mini-grid--stack');
+    if (!list) return;
+    var cards = Array.prototype.slice.call(list.children);
+    var nav = document.querySelector('nav');
+    function setTop() {
+      var top = (nav ? nav.getBoundingClientRect().height : 64) + 16;
+      list.style.setProperty('--stack-top', top + 'px');
+    }
+    cards.forEach(function (c, i) { c.style.setProperty('--i', i); });
+    setTop();
+    addEventListener('resize', setTop);
+    if (reduceMotion) return;
+    var queued = false;
+    function update() {
+      queued = false;
+      var rects = cards.map(function (c) { return c.getBoundingClientRect(); });
+      cards.forEach(function (c, i) {
+        var cover = 0; /* how much of this card the later cards have slid over, in cards */
+        for (var j = i + 1; j < cards.length; j++) {
+          var p = (rects[i].bottom - rects[j].top) / rects[i].height;
+          cover += Math.max(0, Math.min(1, p));
+        }
+        c.style.setProperty('--cover', Math.min(cover, 3).toFixed(3));
+      });
+    }
+    addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+
   /* ---------- Start ---------- */
 
   if (document.querySelector('.hero')) waferBackground();
@@ -480,6 +513,7 @@
   jumpPalette();
   workMenu();
   carousel();
+  stackCards();
 
   if (/\/(case-studies|projects)\//.test(location.pathname)) {
     progress();

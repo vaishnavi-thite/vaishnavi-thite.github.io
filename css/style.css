@@ -1243,3 +1243,39 @@ kbd {
   .tiles--carousel { grid-auto-columns: 84%; gap: 1rem; }
   .carousel-ctrl { margin: -1rem 0 1rem; }
 }
+
+/* More enterprise work as a scroll stack: each card pins under the nav and the next slides over it */
+.mini-grid--stack { display: block; counter-reset: mini; margin-top: 2.5rem; }
+.mini-grid--stack .mini {
+  position: sticky; top: calc(var(--stack-top, 6rem) + var(--i, 0) * 0.85rem);
+  display: grid; grid-template-columns: 1fr minmax(9rem, 0.35fr); grid-template-rows: auto auto 1fr auto; column-gap: 3rem;
+  min-height: 19rem; margin-bottom: 1.5rem; padding: 2.25rem 2.5rem;
+  border-radius: calc(var(--radius) + 6px);
+  box-shadow: 0 -10px 30px -18px rgba(var(--ink-rgb), .35);
+  transform: scale(calc(1 - var(--cover, 0) * 0.035)); transform-origin: 50% 0;
+  animation: none;
+  will-change: transform;
+}
+.mini-grid--stack .mini:last-child { margin-bottom: 0; }
+.mini-grid--stack .mini:nth-child(4n+1) { background: var(--surface); }
+.mini-grid--stack .mini:nth-child(4n+2) { background: var(--accent-light); }
+.mini-grid--stack .mini:nth-child(4n+3) { background: var(--teal-light); }
+.mini-grid--stack .mini:nth-child(4n+4) { background: var(--paper-2); }
+.mini-grid--stack .mini > * { grid-column: 1; }
+.mini-grid--stack .mini::before {
+  counter-increment: mini; content: counter(mini, decimal-leading-zero);
+  grid-column: 2; grid-row: 1 / span 4; align-self: start; justify-self: end;
+  font-family: var(--serif); font-size: clamp(4rem, 9vw, 7.5rem); line-height: .85; color: rgba(var(--ink-rgb), .12);
+}
+.mini-grid--stack .mini-title { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-top: 0.4rem; }
+.mini-grid--stack .mini-text { font-size: 0.98rem; max-width: 44rem; margin-top: 0.4rem; }
+.mini-grid--stack .mini-status { max-width: 44rem; font-size: 0.86rem; padding-top: 1rem; margin-top: 1.25rem; }
+@media (max-width: 820px) {
+  .mini-grid--stack .mini {
+    grid-template-columns: 1fr; min-height: 0; padding: 1.5rem 1.4rem; margin-bottom: 1rem;
+    top: calc(var(--stack-top, 8rem) + var(--i, 0) * 0.6rem);
+  }
+  .mini-grid--stack .mini::before { grid-column: 1; grid-row: auto; justify-self: start; font-size: 2.6rem; margin-bottom: 0.25rem; order: -1; }
+  .mini-grid--stack .mini-title { font-size: 1.45rem; }
+  .mini-grid--stack .mini-text { font-size: 0.9rem; }
+}
