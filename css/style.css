@@ -981,3 +981,126 @@ section > .case-intro:last-child { margin-bottom: 0; }
 
 /* Figures shown at one shared height */
 .figure-grid--even img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
+
+/* ===== Wafer index (home): one lit die per project ===== */
+.wafer:empty { display: none; }
+.wafer {
+  display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 3.5rem; align-items: center;
+  margin: -1rem 0 4.5rem; padding: 2rem 2.5rem;
+  border: 1px solid rgba(var(--ink-rgb),0.1); border-radius: var(--radius);
+  background: radial-gradient(70% 90% at 22% 50%, var(--glow), transparent 70%), var(--surface);
+}
+.wafer-stage { position: relative; }
+.wafer-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: manipulation; }
+.wafer-disc { fill: var(--paper-2); stroke: rgba(var(--ink-rgb),0.18); stroke-width: 1; }
+.die rect { fill: rgba(var(--ink-rgb),0.07); stroke: rgba(var(--ink-rgb),0.12); stroke-width: 0.6; transition: fill .3s, opacity .3s; }
+.die-x rect { fill: rgba(var(--ink-rgb),0.16); }
+.die-p { cursor: pointer; }
+.wafer .die-p .die-hit { fill: transparent; stroke: none; animation: none; transform: none; }
+.die-p rect { stroke-width: 0; transition: transform .35s var(--ease), fill .3s, opacity .3s; transform-box: fill-box; transform-origin: center; }
+.die-p text { font: 600 6.5px var(--sans); letter-spacing: 0.04em; text-anchor: middle; fill: #fff; pointer-events: none; }
+.die-p.bin-product rect { fill: var(--accent); }
+.die-p.bin-research rect { fill: var(--teal); }
+.die-p.bin-system rect { fill: var(--ink); }
+.die-p.bin-system text { fill: var(--paper); }
+.die-p.bin-personal rect { fill: var(--ink-3); }
+[data-theme="dark"] .die-p.bin-product text, [data-theme="dark"] .die-p.bin-research text { fill: #13110e; }
+.die-p:hover rect, .die-p.is-on rect { transform: scale(1.22); }
+.die-p.is-on rect { stroke: var(--ink); stroke-width: 1.2; }
+.wafer[data-focus-bin="product"] .die-p:not(.bin-product),
+.wafer[data-focus-bin="system"] .die-p:not(.bin-system),
+.wafer[data-focus-bin="research"] .die-p:not(.bin-research),
+.wafer[data-focus-bin="personal"] .die-p:not(.bin-personal) { opacity: 0.25; }
+
+/* The probe: a crosshair that follows the pointer and snaps to project dies */
+.wafer-svg { cursor: crosshair; }
+.wafer-probe { pointer-events: none; opacity: 0; transition: opacity .25s; }
+.wafer.is-probing .wafer-probe { opacity: 1; }
+.wafer-probe line { stroke: var(--accent); stroke-width: 0.8; stroke-dasharray: 3 3; }
+.wafer-probe circle { fill: none; stroke: var(--accent); stroke-width: 1.2; }
+
+/* Test sweep: dies light up row by row when the wafer scrolls into view */
+.wafer:not(.is-tested) .die rect { opacity: 0.35; }
+.wafer:not(.is-tested) .die-p rect, .wafer:not(.is-tested) .die-p text { opacity: 0; }
+.wafer.is-tested .die { animation: die-test .5s var(--ease) backwards; animation-delay: calc(var(--i) * 4ms); }
+@keyframes die-test { 0% { opacity: .35; } 35% { opacity: 1; filter: brightness(1.6); } 100% { opacity: 1; } }
+.wafer.is-tested .die:not(.die-p) rect { animation: die-flash .5s linear backwards; animation-delay: calc(var(--i) * 4ms); }
+@keyframes die-flash { 0% { fill: rgba(var(--ink-rgb),0.07); } 30% { fill: var(--accent); } 100% { fill: rgba(var(--ink-rgb),0.07); } }
+.wafer.is-tested .die-x rect { animation-name: die-flash-x; }
+@keyframes die-flash-x { 0% { fill: rgba(var(--ink-rgb),0.07); } 30% { fill: var(--accent); } 100% { fill: rgba(var(--ink-rgb),0.16); } }
+.wafer.is-tested .die-p rect { animation: die-pop .6s var(--ease) backwards; animation-delay: calc(var(--i) * 4ms + 150ms); }
+@keyframes die-pop { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.3); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+
+/* Readout */
+.wafer-readout { min-width: 0; }
+.wafer-coord { font: 0.7rem/1.4 ui-monospace, Menlo, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.wafer-num { margin-top: 1.5rem; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); }
+.wafer-title { margin-top: 0.4rem; font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; }
+.wafer-sub { margin-top: 0.6rem; max-width: 32rem; color: var(--ink-2); font-weight: 300; line-height: 1.7; }
+.wafer-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1rem; }
+.wafer-chips:empty { display: none; }
+.wafer-chip { font-size: 0.72rem; padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid rgba(var(--ink-rgb),0.15); color: var(--ink-2); }
+.wafer-open { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.25rem; font-size: 0.85rem; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+.wafer-open::after { content: '→'; transition: transform .3s var(--ease); }
+.wafer-open:hover::after { transform: translateX(4px); }
+.wafer-open[hidden] { display: none; }
+.wafer-readout.is-swap .wafer-num, .wafer-readout.is-swap .wafer-title, .wafer-readout.is-swap .wafer-sub, .wafer-readout.is-swap .wafer-chips { animation: readout-in .45s var(--ease) both; }
+.wafer-readout.is-swap .wafer-title { animation-delay: .04s; }
+.wafer-readout.is-swap .wafer-sub { animation-delay: .08s; }
+.wafer-readout.is-swap .wafer-chips { animation-delay: .12s; }
+@keyframes readout-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.wafer-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(var(--ink-rgb),0.1); }
+.wafer-legend li { display: flex; align-items: center; gap: 0.45rem; font-size: 0.78rem; color: var(--ink-2); cursor: default; }
+.wafer-legend b { font-weight: 500; color: var(--ink-3); }
+.wafer-swatch { width: 0.75rem; height: 0.55rem; border-radius: 2px; }
+.wafer-legend .bin-product .wafer-swatch { background: var(--accent); }
+.wafer-legend .bin-system .wafer-swatch { background: var(--ink); }
+.wafer-legend .bin-research .wafer-swatch { background: var(--teal); }
+.wafer-legend .bin-personal .wafer-swatch { background: var(--ink-3); }
+
+/* Die alignment marks on project tiles */
+.tile-cover::after {
+  content: ''; position: absolute; inset: 0.45rem; z-index: 3; pointer-events: none;
+  opacity: 0; transform: scale(1.05); transition: opacity .35s var(--ease), transform .5s var(--ease);
+  --m: var(--accent);
+  background:
+    linear-gradient(var(--m), var(--m)) top left / 14px 1.5px no-repeat,
+    linear-gradient(var(--m), var(--m)) top left / 1.5px 14px no-repeat,
+    linear-gradient(var(--m), var(--m)) top right / 14px 1.5px no-repeat,
+    linear-gradient(var(--m), var(--m)) top right / 1.5px 14px no-repeat,
+    linear-gradient(var(--m), var(--m)) bottom left / 14px 1.5px no-repeat,
+    linear-gradient(var(--m), var(--m)) bottom left / 1.5px 14px no-repeat,
+    linear-gradient(var(--m), var(--m)) bottom right / 14px 1.5px no-repeat,
+    linear-gradient(var(--m), var(--m)) bottom right / 1.5px 14px no-repeat;
+}
+.tile:hover .tile-cover::after { opacity: 1; transform: none; }
+
+/* Redaction reveal on confidential case study screens */
+.case-figure { position: relative; }
+.redact { position: absolute; z-index: 2; display: flex; flex-direction: column; gap: 3px; pointer-events: none; border-radius: 6px; overflow: hidden; }
+.redact-bar { flex: 1; background: #0d0c0a; transform-origin: right center; transition: transform .75s var(--ease); transition-delay: calc(var(--n) * 70ms + 200ms); }
+.redact-bar:nth-child(even) { transform-origin: left center; }
+.redact-label {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 500 0.7rem/1 ui-monospace, Menlo, monospace; letter-spacing: 0.2em; text-transform: uppercase; color: #f5f2eb;
+  transition: opacity .3s;
+}
+.is-unredacted .redact-bar { transform: scaleX(0); }
+.is-unredacted .redact-label { opacity: 0; }
+
+/* Reading progress on project pages */
+.read-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 101; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+
+/* Fade-up also for cards and figures added later */
+@supports (animation-timeline: view()) {
+  .mini, .kpi { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+}
+
+@media (max-width: 820px) {
+  .wafer { grid-template-columns: 1fr; gap: 1.75rem; margin: -1.5rem 0 3rem; padding: 1.5rem 1.25rem; }
+  .wafer-stage { max-width: 22rem; margin: 0 auto; width: 100%; }
+  .wafer-num { margin-top: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wafer .die, .wafer .die rect { animation: none !important; opacity: 1 !important; }
+}
