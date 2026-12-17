@@ -32,7 +32,7 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="stylesheet" href="css/style.css?v=19">
 </head>
 <body>
 
@@ -107,8 +107,7 @@
     <h2>Selected work</h2>
     <p class="case-intro-text">Selected projects from my enterprise product work at Micron Technology. Product names are generalised and internal details are left out. Each page covers the problem, my role, how I worked, and what shipped.</p>
   </div>
-  <div class="tiles">
-  <div class="tiles-col">
+  <div class="tiles tiles--carousel" id="work-track">
     <a class="tile" href="case-studies/capital-planning-workflow-platform.html">
       <div class="tile-cover">
         <img src="images/capital-planning/excess-hub-blurred.jpg" width="1166" height="877" alt="" loading="lazy">
@@ -118,6 +117,18 @@
       <div class="tile-meta">
         <span class="case-num">01</span>
         <div><h3 class="tile-title">Capital Planning Workflow Platform</h3><p class="tile-sub">Manual, spreadsheet-driven planning turned into three connected web apps.</p></div>
+        <span class="tile-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+    <a class="tile" href="case-studies/enterprise-design-system.html">
+      <div class="tile-cover">
+        <img src="images/design-system/design-guide.jpg" width="1206" height="1088" alt="" loading="lazy">
+        <span class="tile-lock">Confidential</span>
+        <div class="tile-chips"><span class="tile-chip">Tokens</span><span class="tile-chip">Design guide</span><span class="tile-chip">Figma ↔ Angular</span></div>
+      </div>
+      <div class="tile-meta">
+        <span class="case-num">02</span>
+        <div><h3 class="tile-title">Enterprise Design System &amp; Design-to-Code</h3><p class="tile-sub">One source of truth for design and code, with an interactive design guide I owned, piloted on three capital planning apps.</p></div>
         <span class="tile-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
@@ -133,32 +144,6 @@
         <span class="tile-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
-    <a class="tile" href="case-studies/site-switcher-utility.html">
-      <div class="tile-cover">
-        <img src="images/site-switcher/confirm.jpg" width="812" height="765" alt="" loading="lazy">
-        <span class="tile-lock">Confidential</span>
-        <div class="tile-chips"><span class="tile-chip">System tray app</span><span class="tile-chip">Search &amp; filters</span><span class="tile-chip">Error prevention</span></div>
-      </div>
-      <div class="tile-meta">
-        <span class="case-num">05</span>
-        <div><h3 class="tile-title">Site Switcher Utility</h3><p class="tile-sub">The tray app thousands of employees use to switch sites, made faster to search and safer to use.</p></div>
-        <span class="tile-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
-    </a>
-  </div>
-  <div class="tiles-col">
-    <a class="tile" href="case-studies/enterprise-design-system.html">
-      <div class="tile-cover">
-        <img src="images/design-system/design-guide.jpg" width="1206" height="1088" alt="" loading="lazy">
-        <span class="tile-lock">Confidential</span>
-        <div class="tile-chips"><span class="tile-chip">Tokens</span><span class="tile-chip">Design guide</span><span class="tile-chip">Figma ↔ Angular</span></div>
-      </div>
-      <div class="tile-meta">
-        <span class="case-num">02</span>
-        <div><h3 class="tile-title">Enterprise Design System &amp; Design-to-Code</h3><p class="tile-sub">One source of truth for design and code, with an interactive design guide I owned, piloted on three capital planning apps.</p></div>
-        <span class="tile-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
-    </a>
     <a class="tile" href="case-studies/enterprise-ai-assistant-research.html">
       <div class="tile-cover tile-cover--stat" aria-hidden="true">
         <span class="stat-big">61<small>participants · 6 interviews · 56 survey responses</small></span>
@@ -168,6 +153,18 @@
       <div class="tile-meta">
         <span class="case-num">04</span>
         <div><h3 class="tile-title">Enterprise AI Assistant Research</h3><p class="tile-sub">Why employees weren't using an internal assistant, and what they expected.</p></div>
+        <span class="tile-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+    <a class="tile" href="case-studies/site-switcher-utility.html">
+      <div class="tile-cover">
+        <img src="images/site-switcher/confirm.jpg" width="812" height="765" alt="" loading="lazy">
+        <span class="tile-lock">Confidential</span>
+        <div class="tile-chips"><span class="tile-chip">System tray app</span><span class="tile-chip">Search &amp; filters</span><span class="tile-chip">Error prevention</span></div>
+      </div>
+      <div class="tile-meta">
+        <span class="case-num">05</span>
+        <div><h3 class="tile-title">Site Switcher Utility</h3><p class="tile-sub">The tray app thousands of employees use to switch sites, made faster to search and safer to use.</p></div>
         <span class="tile-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
@@ -183,7 +180,6 @@
         <span class="tile-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
-  </div>
   </div>
 </section>
 
@@ -377,6 +373,6 @@
   <span>Vaishnavi Thite · Sr UI/UX Product Designer</span>
 </footer>
 
-<script src="js/site.js?v=8" defer></script>
+<script src="js/site.js?v=12" defer></script>
 </body>
 </html>

@@ -194,10 +194,292 @@
     });
   }
 
+  /* ---------- Every case and project, for the Work menu and the jump palette ---------- */
+
+  var CASES = [
+    ['case-studies/capital-planning-workflow-platform.html', 'Capital Planning Workflow Platform', '3 web apps · Design-system pilot · Shipped'],
+    ['case-studies/enterprise-design-system.html', 'Enterprise Design System & Design-to-Code', 'Tokens · Design guide · Figma ↔ Angular'],
+    ['case-studies/manufacturing-operations-platform.html', 'Manufacturing Operations Platform', 'Legacy to web · 10,000+ users · Deployed'],
+    ['case-studies/enterprise-ai-assistant-research.html', 'Enterprise AI Assistant Research', 'Mixed methods · Conversational AI'],
+    ['case-studies/site-switcher-utility.html', 'Site Switcher Utility', 'System tray app · Search & filters · Error prevention'],
+    ['case-studies/website-usability-ab-testing.html', 'Website Usability & A/B Testing', 'Usability testing · 3 regions · A/B test plan']
+  ];
+  var PROJECTS = [
+    ['projects/washing-machine-niche-market.html', 'Washing Machine for the Indian Niche Market', 'Product design · UI/UX · Field research'],
+    ['projects/multi-activity-play-cube.html', 'Multi-Activity Play Cube', 'Toy design · Ages 1+ · 3D model'],
+    ['projects/diva-light-design.html', 'Diva - Light Design', 'Light design · Metal & wood · Built by hand'],
+    ['projects/kiti-wood-exploration.html', 'Kiti (Swahili: seat) - Wood Exploration', 'Wood exploration · Pine & cord']
+  ];
+  var logo = document.querySelector('.nav-logo');
+  var ROOT = logo ? (logo.getAttribute('href') || '').replace(/index\.html$/, '') : '';
+  var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  function isHere(path) { return location.pathname.replace(/\/$/, '/index.html').slice(-path.length) === path; }
+  function num(i) { return (i < 9 ? '0' : '') + (i + 1); }
+
+  function svg(path) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor');
+    s.setAttribute('stroke-width', '2'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round');
+    s.setAttribute('aria-hidden', 'true'); s.innerHTML = path;
+    return s;
+  }
+  var ICON_SEARCH = '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>';
+  var ICON_CHEVRON = '<path d="m6 9 6 6 6-6"/>';
+  var ICON_ARROW = '<path d="M5 12h14M13 6l6 6-6 6"/>';
+
+  /* ---------- Work menu: the Work link opens a list of every case and project ---------- */
+
+  function workMenu() {
+    var nav = document.querySelector('nav');
+    var link = nav && Array.prototype.filter.call(nav.querySelectorAll('.nav-links a'), function (a) { return /#work$/.test(a.getAttribute('href')); })[0];
+    if (!link) return;
+
+    var btn = el('button', 'nav-menu-btn');
+    btn.type = 'button';
+    btn.textContent = 'Work';
+    btn.appendChild(svg(ICON_CHEVRON));
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'work-menu');
+    if (link.hasAttribute('aria-current')) btn.setAttribute('aria-current', 'true');
+    link.parentNode.replaceChild(btn, link);
+
+    var panel = el('div', 'work-menu');
+    panel.id = 'work-menu';
+    panel.hidden = true;
+    function group(title, list, offset) {
+      var col = el('div', 'work-menu-col');
+      col.appendChild(el('p', 'work-menu-label', title));
+      list.forEach(function (item, i) {
+        var a = el('a', 'work-menu-item');
+        a.href = ROOT + item[0];
+        if (isHere(item[0])) a.setAttribute('aria-current', 'page');
+        a.appendChild(el('span', 'work-menu-num', num(i + offset)));
+        var txt = el('span', 'work-menu-txt');
+        txt.appendChild(el('span', 'work-menu-title', item[1]));
+        txt.appendChild(el('span', 'work-menu-sub', item[2]));
+        a.appendChild(txt);
+        col.appendChild(a);
+      });
+      return col;
+    }
+    var cols = el('div', 'work-menu-cols');
+    cols.appendChild(group('Enterprise case studies', CASES, 0));
+    cols.appendChild(group('Personal & academic', PROJECTS, CASES.length));
+    panel.appendChild(cols);
+    var foot = el('div', 'work-menu-foot');
+    var all = el('a', 'work-menu-all', 'See all work');
+    all.href = ROOT === '' && document.getElementById('work') ? '#work' : ROOT + 'index.html#work';
+    all.appendChild(svg(ICON_ARROW));
+    var jump = el('button', 'work-menu-jump');
+    jump.type = 'button';
+    jump.appendChild(svg(ICON_SEARCH));
+    jump.appendChild(document.createTextNode('Jump anywhere '));
+    jump.appendChild(el('kbd', null, IS_MAC ? '⌘K' : 'Ctrl K'));
+    foot.appendChild(all); foot.appendChild(jump);
+    panel.appendChild(foot);
+    nav.appendChild(panel);
+
+    var timer, openedAt = 0;
+    function open() { clearTimeout(timer); if (panel.hidden) openedAt = Date.now(); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+    function close() { clearTimeout(timer); panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    btn.addEventListener('click', function (e) {
+      if (panel.hidden) { open(); if (e.detail === 0) { var first = panel.querySelector('a'); if (first) first.focus(); } }
+      else if (Date.now() - openedAt > 600) close(); /* a click right after hovering open keeps it open */
+    });
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      [btn, panel].forEach(function (n) {
+        n.addEventListener('mouseenter', open);
+        n.addEventListener('mouseleave', function () { timer = setTimeout(close, 220); });
+      });
+    }
+    document.addEventListener('click', function (e) { if (!panel.hidden && !e.target.closest('.work-menu, .nav-menu-btn')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { close(); btn.focus(); } });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+    jump.addEventListener('click', function () { close(); openPalette(); });
+  }
+
+  /* ---------- Where to next: a search palette (⌘K / Ctrl K) for every page and section ---------- */
+
+  var palette, openPalette = function () {};
+
+  function jumpPalette() {
+    if (!window.HTMLDialogElement) return;
+    var home = ROOT === '' && document.getElementById('work') ? '' : ROOT + 'index.html';
+    var entries = [
+      ['Go to', home || '#top', 'Home', ''],
+      ['Go to', home + '#work', 'Selected work', 'Enterprise case studies'],
+      ['Go to', home + '#projects', 'Personal & academic work', 'Projects'],
+      ['Go to', home + '#about', 'About', ''],
+      ['Go to', home + '#approach', 'Approach', ''],
+      ['Go to', home + '#contact', 'Contact', 'Email me']
+    ];
+    if (!home) entries[0][1] = 'index.html';
+    CASES.forEach(function (c, i) { entries.push(['Case studies', ROOT + c[0], c[1], c[2], num(i), c[0]]); });
+    PROJECTS.forEach(function (p, i) { entries.push(['Projects', ROOT + p[0], p[1], p[2], num(i + CASES.length), p[0]]); });
+
+    palette = el('dialog', 'palette');
+    palette.setAttribute('aria-label', 'Jump to a page');
+    var box = el('div', 'palette-box');
+    var head = el('div', 'palette-head');
+    head.appendChild(svg(ICON_SEARCH));
+    var input = el('input', 'palette-input');
+    input.type = 'text';
+    input.setAttribute('enterkeyhint', 'go');
+    input.placeholder = 'Jump to a case, a project or contact…';
+    input.setAttribute('aria-label', 'Search pages');
+    input.setAttribute('aria-controls', 'palette-list');
+    input.setAttribute('autocomplete', 'off');
+    head.appendChild(input);
+    head.appendChild(el('kbd', null, 'esc'));
+    var list = el('div', 'palette-list');
+    list.id = 'palette-list';
+    list.setAttribute('role', 'listbox');
+    var empty = el('p', 'palette-empty', 'Nothing matches. Try “research”, “dashboard” or “wood”.');
+    var hint = el('div', 'palette-hint');
+    hint.innerHTML = '<span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span>';
+    box.appendChild(head); box.appendChild(list); box.appendChild(empty); box.appendChild(hint);
+    palette.appendChild(box);
+    document.body.appendChild(palette);
+
+    var rows = [], active = 0, lastGroup;
+    entries.forEach(function (e, i) {
+      if (e[0] !== lastGroup) { list.appendChild(el('p', 'palette-group', e[0])); lastGroup = e[0]; }
+      var a = el('a', 'palette-item');
+      a.href = e[1];
+      a.id = 'palette-opt-' + i;
+      a.setAttribute('role', 'option');
+      a.tabIndex = -1;
+      if (e[5] && isHere(e[5])) a.classList.add('is-here');
+      a.appendChild(el('span', 'palette-num', e[4] || '→'));
+      var t = el('span', 'palette-txt');
+      t.appendChild(el('span', 'palette-title', e[2]));
+      if (e[3]) t.appendChild(el('span', 'palette-sub', e[3]));
+      a.appendChild(t);
+      if (a.classList.contains('is-here')) a.appendChild(el('span', 'palette-here', 'You are here'));
+      a.dataset.search = (e[2] + ' ' + e[3] + ' ' + e[0]).toLowerCase();
+      list.appendChild(a);
+      rows.push(a);
+    });
+
+    function visible() { return rows.filter(function (r) { return !r.hidden; }); }
+    function setActive(i) {
+      var v = visible();
+      rows.forEach(function (r) { r.setAttribute('aria-selected', 'false'); });
+      if (!v.length) { input.removeAttribute('aria-activedescendant'); return; }
+      active = (i + v.length) % v.length;
+      v[active].setAttribute('aria-selected', 'true');
+      input.setAttribute('aria-activedescendant', v[active].id);
+      v[active].scrollIntoView({ block: 'nearest' });
+    }
+    function filter() {
+      var q = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      rows.forEach(function (r) { r.hidden = !q.every(function (w) { return r.dataset.search.indexOf(w) > -1; }); });
+      Array.prototype.forEach.call(list.querySelectorAll('.palette-group'), function (g) {
+        var n = g.nextElementSibling, any = false;
+        while (n && !n.classList.contains('palette-group')) { if (!n.hidden) any = true; n = n.nextElementSibling; }
+        g.hidden = !any;
+      });
+      empty.hidden = visible().length > 0;
+      setActive(0);
+    }
+    input.addEventListener('input', filter);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Escape') { e.preventDefault(); palette.close(); }
+      else if (e.key === 'Enter') { var v = visible()[active]; if (v) { e.preventDefault(); v.click(); } }
+    });
+    rows.forEach(function (r) {
+      r.addEventListener('mousemove', function () { var i = visible().indexOf(r); if (i !== active) setActive(i); });
+      r.addEventListener('click', function () { palette.close(); });
+    });
+    palette.addEventListener('click', function (e) { if (e.target === palette) palette.close(); });
+
+    openPalette = function () {
+      if (palette.open) return;
+      input.value = '';
+      filter();
+      palette.showModal();
+      input.focus();
+    };
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); palette.open ? palette.close() : openPalette(); }
+    });
+
+    /* The "Where to next?" bar at the end of each case and project page */
+    var main = document.querySelector('main');
+    if (main && ROOT !== '') {
+      var sec = el('section', 'where-next');
+      sec.appendChild(el('p', 'section-label', 'Where to next?'));
+      var bar = el('button', 'jump-bar');
+      bar.type = 'button';
+      bar.appendChild(svg(ICON_SEARCH));
+      bar.appendChild(el('span', null, 'Jump to a case, a project or contact…'));
+      bar.appendChild(el('kbd', null, IS_MAC ? '⌘K' : 'Ctrl K'));
+      bar.addEventListener('click', openPalette);
+      sec.appendChild(bar);
+      main.appendChild(sec);
+    }
+  }
+
+  /* ---------- Selected work: a swipeable row of cards with arrow controls ---------- */
+
+  function carousel() {
+    Array.prototype.forEach.call(document.querySelectorAll('.tiles--carousel'), function (track) {
+      var cards = track.querySelectorAll('.tile');
+      if (cards.length < 2) return;
+      var bar = el('div', 'carousel-ctrl');
+      var count = el('span', 'carousel-count');
+      count.setAttribute('aria-live', 'polite');
+      function arrow(dir, label) {
+        var b = el('button', 'carousel-btn carousel-btn--' + dir);
+        b.type = 'button';
+        b.setAttribute('aria-label', label);
+        b.setAttribute('aria-controls', track.id);
+        b.appendChild(svg(ICON_ARROW));
+        return b;
+      }
+      var prev = arrow('prev', 'Previous case'), next = arrow('next', 'Next case');
+      bar.appendChild(count); bar.appendChild(prev); bar.appendChild(next);
+      track.parentNode.insertBefore(bar, track);
+
+      function step() { return cards[1].offsetLeft - cards[0].offsetLeft; }
+      function update() {
+        var max = track.scrollWidth - track.clientWidth - 2;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= max;
+        var first = Math.round(track.scrollLeft / step());
+        var shown = Math.max(1, Math.round(track.clientWidth / step()));
+        var last = Math.min(cards.length, first + shown);
+        count.textContent = (first + 1 === last ? num(first) : num(first) + '–' + num(last - 1)) + ' of ' + num(cards.length - 1);
+      }
+      var target = null; /* where a click is heading, so quick repeat clicks keep counting from there */
+      function go(dir) {
+        var base = target !== null ? target : track.scrollLeft;
+        var max = track.scrollWidth - track.clientWidth;
+        target = Math.max(0, Math.min(max, (Math.round(base / step()) + dir) * step()));
+        track.scrollTo({ left: target, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+      prev.addEventListener('click', function () { go(-1); });
+      next.addEventListener('click', function () { go(1); });
+      var queued = false, settle;
+      track.addEventListener('scroll', function () {
+        clearTimeout(settle);
+        settle = setTimeout(function () { target = null; }, 160);
+        if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; update(); }); }
+      }, { passive: true });
+      addEventListener('resize', update);
+      update();
+    });
+  }
+
   /* ---------- Start ---------- */
 
   if (document.querySelector('.hero')) waferBackground();
   emailMenu();
+  jumpPalette();
+  workMenu();
+  carousel();
 
   if (/\/(case-studies|projects)\//.test(location.pathname)) {
     progress();
