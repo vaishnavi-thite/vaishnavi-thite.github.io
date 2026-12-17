@@ -939,7 +939,7 @@ section > .case-intro:last-child { margin-bottom: 0; }
 /* Whole intro as the headline */
 .hero { grid-template-columns: 1.35fr 1fr; }
 .hero-title { font-size: clamp(2.6rem, 4.6vw, 4rem); line-height: 1.08; margin-bottom: 1.5rem; }
-.hero-lede { max-width: 38rem; margin-bottom: 1rem; font-size: clamp(1.12rem, 1.5vw, 1.35rem); font-weight: 400; line-height: 1.65; color: var(--ink-2); }
+.hero-lede { max-width: 38rem; margin-bottom: 1rem; font-size: clamp(1.12rem, 1.5vw, 1.35rem); font-weight: 500; line-height: 1.65; color: var(--ink); }
 .hero-lede strong { font-weight: 600; color: var(--ink); }
 .hero-note { margin-bottom: 3.25rem; font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink-3); }
 .hero-ctas { margin-top: 0; }
