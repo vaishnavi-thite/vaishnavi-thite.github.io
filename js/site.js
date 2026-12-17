@@ -1,23 +1,16 @@
 /* Vaishnavi Thite · interaction layer
-   Wafer index on the home page, redaction reveal on confidential screens, and a reading-progress bar
+   Animated wafer background on the home page, redaction reveal on confidential screens, and a reading-progress bar
    on project pages. Everything here is optional: every page still works without it, and motion is
    switched off for visitors who ask their system for reduced motion. */
 (function () {
   'use strict';
 
   var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SVG = 'http://www.w3.org/2000/svg';
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
     if (cls) node.className = cls;
     if (text) node.textContent = text;
-    return node;
-  }
-
-  function svg(tag, attrs) {
-    var node = document.createElementNS(SVG, tag);
-    for (var k in attrs) node.setAttribute(k, attrs[k]);
     return node;
   }
 
@@ -34,180 +27,122 @@
     nodes.forEach(function (node) { io.observe(node); });
   }
 
-  /* ---------- Wafer index: one lit die per project ---------- */
+  /* ---------- Wafer background (home): a blurred die grid that looks live ---------- */
 
-  var BINS = {
-    product: 'Product design',
-    system: 'Design system',
-    research: 'Research',
-    personal: 'Personal'
-  };
+  function waferBackground() {
+    var canvas = el('canvas', 'wafer-bg');
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(canvas, document.body.firstChild);
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-  /* Grid position (column, row from the wafer centre) of each project's die, by project number. */
-  var PLACES = { '01': [-5, -4], '02': [1, -6], '03': [4, -1], '04': [-3, 0], '05': [0, 3], '06': [5, 4], '07': [-4, 5] };
+    var SCALE = 0.5;          /* drawn at half size; the browser's upscale plus a CSS blur softens it */
+    var PITCH = 15, DIE = 12; /* die pitch and size, in canvas pixels */
+    var W, H, cx, cy, R, dies = [], colors = {};
 
-  function readProjects() {
-    return Array.prototype.map.call(document.querySelectorAll('.tile[data-bin]'), function (tile) {
-      return {
-        href: tile.getAttribute('href'),
-        num: tile.querySelector('.case-num').textContent.trim(),
-        title: tile.querySelector('.tile-title').textContent.trim(),
-        sub: tile.querySelector('.tile-sub').textContent.trim(),
-        chips: Array.prototype.map.call(tile.querySelectorAll('.tile-chip'), function (c) { return c.textContent.trim(); }),
-        bin: tile.dataset.bin
-      };
-    });
-  }
+    function readColors() {
+      var cs = getComputedStyle(document.documentElement);
+      colors.ink = cs.getPropertyValue('--ink-rgb').trim() || '26,24,20';
+      colors.accent = cs.getPropertyValue('--accent').trim() || '#b85c30';
+      colors.teal = cs.getPropertyValue('--teal').trim() || '#1d7a6b';
+      colors.dark = document.documentElement.dataset.theme === 'dark';
+    }
 
-  function buildWafer(host) {
-    var projects = readProjects();
-    if (!projects.length) return;
-
-    var C = 200, R = 186, FLAT = C + R - 14, W = 18, H = 14, PX = 20, PY = 16;
-    var half = Math.sqrt(R * R - (FLAT - C) * (FLAT - C));
-    var discPath = 'M' + (C - half) + ' ' + FLAT + ' A' + R + ' ' + R + ' 0 1 1 ' + (C + half) + ' ' + FLAT + ' Z';
-
-    var byPlace = {};
-    projects.forEach(function (p) { var at = PLACES[p.num]; if (at) byPlace[at[0] + ',' + at[1]] = p; });
-
-    var root = svg('svg', { viewBox: '0 0 400 400', class: 'wafer-svg', role: 'presentation', focusable: 'false' });
-    var defs = svg('defs', {});
-    var clip = svg('clipPath', { id: 'wafer-clip' });
-    clip.appendChild(svg('path', { d: discPath }));
-    defs.appendChild(clip);
-    root.appendChild(defs);
-    root.appendChild(svg('path', { d: discPath, class: 'wafer-disc' }));
-
-    var dies = svg('g', { class: 'wafer-dies' });
-    var order = 0, projectDies = [];
-
-    for (var j = -11; j <= 11; j++) {
-      var row = [];
-      for (var i = -9; i <= 9; i++) {
-        var cx = C + i * PX, cy = C + j * PY;
-        var x0 = cx - W / 2, y0 = cy - H / 2, x1 = cx + W / 2, y1 = cy + H / 2;
-        var inside = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].every(function (pt) {
-          var dx = pt[0] - C, dy = pt[1] - C;
-          return dx * dx + dy * dy < (R - 5) * (R - 5) && pt[1] < FLAT - 4;
-        });
-        if (inside) row.push([i, cx, cy, x0, y0]);
-      }
-      if (j % 2) row.reverse(); /* the probe walks the wafer row by row, like a tester */
-      row.forEach(function (d) {
-        var key = d[0] + ',' + j;
-        var project = byPlace[key];
-        var g = svg('g', { class: project ? 'die die-p bin-' + project.bin : 'die' + (((d[0] * 7 + j * 13) % 11 === 0) ? ' die-x' : '') });
-        g.style.setProperty('--i', order++);
-        g.appendChild(svg('rect', { x: d[3], y: d[4], width: W, height: H, rx: 2 }));
-        if (project) {
-          g.appendChild(svg('rect', { class: 'die-hit', x: d[1] - 17, y: d[2] - 14, width: 34, height: 28 }));
-          var label = svg('text', { x: d[1], y: d[2] + 3 });
-          label.textContent = project.num;
-          g.appendChild(label);
-          g.dataset.num = project.num;
-          g.dataset.cx = d[1];
-          g.dataset.cy = d[2];
-          g.dataset.coord = 'X' + (d[0] >= 0 ? '+' : '') + d[0] + ' · Y' + (-j >= 0 ? '+' : '') + (-j);
-          projectDies.push(g);
+    function layout() {
+      W = canvas.width = Math.ceil(innerWidth * SCALE);
+      H = canvas.height = Math.ceil(innerHeight * SCALE);
+      var wide = innerWidth > 820;
+      R = wide ? Math.max(W, H) * 0.46 : Math.max(W, H) * 0.52;
+      cx = wide ? W * 0.74 : W * 0.6;
+      cy = wide ? H * 0.5 : H * 0.36;
+      dies = [];
+      var n = Math.ceil(R / PITCH) + 1, row = 0;
+      for (var j = -n; j <= n; j++, row++) {
+        var line = [];
+        for (var i = -n; i <= n; i++) {
+          var x = cx + i * PITCH, y = cy + j * PITCH;
+          var far = Math.max(Math.hypot(x - DIE / 2 - cx, y - DIE / 2 - cy), Math.hypot(x + DIE / 2 - cx, y + DIE / 2 - cy),
+                             Math.hypot(x - DIE / 2 - cx, y + DIE / 2 - cy), Math.hypot(x + DIE / 2 - cx, y - DIE / 2 - cy));
+          if (far < R - 4) line.push({ x: x - DIE / 2, y: y - DIE / 2, seed: Math.abs(Math.sin(i * 12.9898 + j * 78.233) * 43758.5453) % 1 });
         }
-        dies.appendChild(g);
-      });
-    }
-    root.appendChild(dies);
-
-    var probe = svg('g', { class: 'wafer-probe', 'clip-path': 'url(#wafer-clip)' });
-    var lineX = svg('line', { x1: 0, x2: 400, y1: 0, y2: 0 });
-    var lineY = svg('line', { x1: 0, x2: 0, y1: 0, y2: 400 });
-    var ring = svg('circle', { r: 7, cx: 0, cy: 0 });
-    probe.appendChild(lineX); probe.appendChild(lineY); probe.appendChild(ring);
-    root.appendChild(probe);
-
-    /* Readout panel */
-    var stage = el('div', 'wafer-stage');
-    stage.appendChild(root);
-    var readout = el('div', 'wafer-readout');
-    var coord = el('p', 'wafer-coord', projects.length + ' dies · one per project');
-    var num = el('p', 'wafer-num', 'Wafer index');
-    var title = el('h3', 'wafer-title', 'Probe a lit die');
-    var sub = el('p', 'wafer-sub', 'Each highlighted die is a project. Hover or tap one to inspect it, then open the case study.');
-    var chips = el('div', 'wafer-chips');
-    var open = el('a', 'wafer-open', 'Open project');
-    open.tabIndex = -1;
-    open.hidden = true;
-    var legend = el('ul', 'wafer-legend');
-    Object.keys(BINS).forEach(function (bin) {
-      var count = projects.filter(function (p) { return p.bin === bin; }).length;
-      if (!count) return;
-      var li = el('li', 'bin-' + bin);
-      li.dataset.bin = bin;
-      li.appendChild(el('span', 'wafer-swatch'));
-      li.appendChild(document.createTextNode(BINS[bin]));
-      li.appendChild(el('b', '', String(count)));
-      legend.appendChild(li);
-    });
-    [coord, num, title, sub, chips, open, legend].forEach(function (n) { readout.appendChild(n); });
-    host.appendChild(stage);
-    host.appendChild(readout);
-
-    var current = null;
-    function select(g) {
-      if (current === g) return;
-      if (current) current.classList.remove('is-on');
-      current = g;
-      g.classList.add('is-on');
-      var p = projects.filter(function (x) { return x.num === g.dataset.num; })[0];
-      coord.textContent = 'Die ' + g.dataset.coord + ' · ' + BINS[p.bin];
-      num.textContent = 'Project ' + p.num;
-      title.textContent = p.title;
-      sub.textContent = p.sub;
-      chips.textContent = '';
-      p.chips.forEach(function (c) { chips.appendChild(el('span', 'wafer-chip', c)); });
-      open.href = p.href;
-      open.textContent = p.num === '07' ? 'Open project' : 'Open case study';
-      open.hidden = false;
-      readout.classList.remove('is-swap');
-      void readout.offsetWidth; /* restart the swap animation */
-      readout.classList.add('is-swap');
+        if (row % 2) line.reverse(); /* the probe walks the wafer row by row, like a tester */
+        dies = dies.concat(line);
+      }
     }
 
-    function toSvg(evt) {
-      var pt = root.createSVGPoint();
-      pt.x = evt.clientX; pt.y = evt.clientY;
-      return pt.matrixTransform(root.getScreenCTM().inverse());
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+
+      /* the disc, with a slow iridescent sheen sweeping across it */
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + colors.ink + ',' + (colors.dark ? 0.05 : 0.035) + ')';
+      ctx.fill();
+      ctx.clip();
+      var a = t / 9000;
+      var sx = cx + Math.cos(a) * R, sy = cy + Math.sin(a) * R;
+      var sheen = ctx.createLinearGradient(sx, sy, 2 * cx - sx, 2 * cy - sy);
+      sheen.addColorStop(0, 'rgba(0,0,0,0)');
+      sheen.addColorStop(0.42, colors.teal);
+      sheen.addColorStop(0.5, colors.accent);
+      sheen.addColorStop(0.58, colors.teal);
+      sheen.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = colors.dark ? 0.16 : 0.12;
+      ctx.fillStyle = sheen;
+      ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+      ctx.globalAlpha = 1;
+
+      /* dies: a faint base, a probe trail walking the grid, and a few dies pulsing as they are tested */
+      var head = (t / 28) % (dies.length + 60);
+      for (var k = 0; k < dies.length; k++) {
+        var d = dies[k];
+        ctx.fillStyle = 'rgba(' + colors.ink + ',' + (colors.dark ? 0.1 : 0.075) + ')';
+        ctx.fillRect(d.x, d.y, DIE, DIE);
+        var behind = head - k;
+        if (behind >= 0 && behind < 60) {
+          ctx.globalAlpha = (1 - behind / 60) * 0.9;
+          ctx.fillStyle = colors.accent;
+          ctx.fillRect(d.x, d.y, DIE, DIE);
+          ctx.globalAlpha = 1;
+        }
+        if (d.seed > 0.93) {
+          ctx.globalAlpha = Math.max(0, Math.sin(t / 900 + d.seed * 60)) * 0.55;
+          ctx.fillStyle = d.seed > 0.965 ? colors.teal : colors.accent;
+          ctx.fillRect(d.x, d.y, DIE, DIE);
+          ctx.globalAlpha = 1;
+        }
+      }
+      ctx.restore();
+
+      /* edge ring */
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(' + colors.ink + ',0.18)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
     }
 
-    function moveProbe(x, y) {
-      lineX.setAttribute('y1', y); lineX.setAttribute('y2', y);
-      lineY.setAttribute('x1', x); lineY.setAttribute('x2', x);
-      ring.setAttribute('cx', x); ring.setAttribute('cy', y);
+    readColors();
+    layout();
+
+    if (reduceMotion) {
+      draw(20000);
+      addEventListener('resize', function () { layout(); draw(20000); });
+      new MutationObserver(function () { readColors(); draw(20000); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      return;
     }
 
-    var lastPointer = 'mouse';
-    root.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType; });
-    root.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      var g = e.target.closest('.die-p');
-      if (g) { moveProbe(+g.dataset.cx, +g.dataset.cy); select(g); }
-      else { var p = toSvg(e); moveProbe(p.x, p.y); }
-      host.classList.add('is-probing');
-    });
-    root.addEventListener('pointerleave', function () { host.classList.remove('is-probing'); });
-    root.addEventListener('click', function (e) {
-      var g = e.target.closest('.die-p');
-      if (!g) return;
-      var p = projects.filter(function (x) { return x.num === g.dataset.num; })[0];
-      if (lastPointer === 'mouse' || current === g) { location.href = p.href; return; }
-      select(g);
-    });
-
-    legend.addEventListener('pointerover', function (e) {
-      var li = e.target.closest('li');
-      host.dataset.focusBin = li ? li.dataset.bin : '';
-    });
-    legend.addEventListener('pointerleave', function () { host.dataset.focusBin = ''; });
-
-    if (reduceMotion) host.classList.add('is-tested');
-    else onView([host], function () { host.classList.add('is-tested'); }, 0.35);
+    var last = 0;
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (now - last < 40) return; /* about 25 frames a second is plenty for a background */
+      last = now;
+      draw(now);
+    }
+    addEventListener('resize', layout);
+    new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    requestAnimationFrame(frame);
   }
 
   /* ---------- Redaction reveal on confidential screens ---------- */
@@ -260,8 +195,7 @@
 
   /* ---------- Start ---------- */
 
-  var waferHost = document.querySelector('[data-wafer]');
-  if (waferHost) buildWafer(waferHost);
+  if (document.querySelector('.hero')) waferBackground();
 
   if (/\/(case-studies|projects)\//.test(location.pathname)) {
     progress();
