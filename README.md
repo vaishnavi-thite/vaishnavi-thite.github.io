@@ -1,6 +1,6 @@
 # vaishnavi-thite.github.io
 
-Portfolio of Vaishnavi Thite, Sr Product & UX Designer.
+Portfolio of Vaishnavi Thite, Sr UI/UX Product Designer.
 
 Plain HTML and CSS, served by GitHub Pages from `main`. No build step, no dependencies, no JavaScript.
 
