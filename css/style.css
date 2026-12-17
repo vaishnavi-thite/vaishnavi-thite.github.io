@@ -1053,7 +1053,7 @@ section > .photo-grid + * { margin-top: 2.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .photo-grid__item img { transition: none; } .photo-grid__item:hover img { transform: none; } }
 
-/* Kinyesi plan diagram */
+/* Kiti plan diagram */
 .kin-plan { display: block; width: 100%; height: auto; color: var(--ink); font-family: inherit; }
 .kin-plan text { fill: var(--ink-2); font-size: 15px; }
 .kin-plan .kin-h { fill: var(--ink); font-size: 19px; font-weight: 600; }
@@ -1064,3 +1064,4 @@ section > .photo-grid + * { margin-top: 2.5rem; }
 .kin-top { fill: rgba(201, 164, 106, .28); stroke: #a8834e; stroke-width: 2; stroke-dasharray: 7 6; }
 .kin-wall { fill: none; stroke: currentColor; stroke-width: 2; opacity: .35; }
 @media (max-width: 760px) { .kin-plan .kin-sub, .kin-plan .kin-s { display: none; } .kin-plan .kin-h { font-size: 46px; } }
+.h1-note { font-size: 0.4em; font-style: normal; font-weight: 400; color: var(--ink-3); white-space: nowrap; vertical-align: middle; }
