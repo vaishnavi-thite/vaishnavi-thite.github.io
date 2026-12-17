@@ -1,6 +1,5 @@
 /* Vaishnavi Thite · interaction layer
-   Animated wafer background on the home page, redaction reveal on confidential screens, and a reading-progress bar
-   on project pages. Everything here is optional: every page still works without it, and motion is
+   Animated wafer background on the home page, and a reading-progress bar on project pages. Everything here is optional: every page still works without it, and motion is
    switched off for visitors who ask their system for reduced motion. */
 (function () {
   'use strict';
@@ -145,37 +144,6 @@
     requestAnimationFrame(frame);
   }
 
-  /* ---------- Redaction reveal on confidential screens ---------- */
-
-  function redact(figure) {
-    var img = figure.querySelector('img');
-    if (!img) return;
-    var cover = el('span', 'redact');
-    cover.setAttribute('aria-hidden', 'true');
-    for (var n = 0; n < 6; n++) {
-      var bar = el('span', 'redact-bar');
-      bar.style.setProperty('--n', n);
-      cover.appendChild(bar);
-    }
-    cover.appendChild(el('span', 'redact-label', 'Redacted · NDA'));
-    figure.appendChild(cover);
-
-    function place() {
-      cover.style.top = img.offsetTop + 'px';
-      cover.style.left = img.offsetLeft + 'px';
-      cover.style.width = img.offsetWidth + 'px';
-      cover.style.height = img.offsetHeight + 'px';
-    }
-    place();
-    var ro = 'ResizeObserver' in window ? new ResizeObserver(place) : null;
-    if (ro) ro.observe(img); else window.addEventListener('resize', place);
-
-    onView([figure], function () {
-      setTimeout(function () { figure.classList.add('is-unredacted'); }, 250);
-      setTimeout(function () { if (ro) ro.disconnect(); cover.remove(); }, 2200);
-    }, 0.45);
-  }
-
   /* ---------- Reading progress on project pages ---------- */
 
   function progress() {
@@ -199,8 +167,5 @@
 
   if (/\/(case-studies|projects)\//.test(location.pathname)) {
     progress();
-    if (!reduceMotion && location.pathname.indexOf('/case-studies/') > -1) {
-      Array.prototype.forEach.call(document.querySelectorAll('.case-figure'), redact);
-    }
   }
 })();

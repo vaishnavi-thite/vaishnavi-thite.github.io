@@ -1006,19 +1006,6 @@ section > .case-intro:last-child { margin-bottom: 0; }
 }
 .tile:hover .tile-cover::after { opacity: 1; transform: none; }
 
-/* Redaction reveal on confidential case study screens */
-.case-figure { position: relative; }
-.redact { position: absolute; z-index: 2; display: flex; flex-direction: column; gap: 3px; pointer-events: none; border-radius: 6px; overflow: hidden; }
-.redact-bar { flex: 1; background: #0d0c0a; transform-origin: right center; transition: transform .75s var(--ease); transition-delay: calc(var(--n) * 70ms + 200ms); }
-.redact-bar:nth-child(even) { transform-origin: left center; }
-.redact-label {
-  position: absolute; inset: 0; display: grid; place-items: center;
-  font: 500 0.7rem/1 ui-monospace, Menlo, monospace; letter-spacing: 0.2em; text-transform: uppercase; color: #f5f2eb;
-  transition: opacity .3s;
-}
-.is-unredacted .redact-bar { transform: scaleX(0); }
-.is-unredacted .redact-label { opacity: 0; }
-
 /* Reading progress on project pages */
 .read-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 101; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
 
