@@ -1257,10 +1257,6 @@ kbd {
   will-change: transform;
 }
 .mini-grid--stack .mini:last-child { margin-bottom: 0; }
-.mini-grid--stack .mini:nth-child(4n+1) { background: var(--surface); }
-.mini-grid--stack .mini:nth-child(4n+2) { background: var(--accent-light); }
-.mini-grid--stack .mini:nth-child(4n+3) { background: var(--teal-light); }
-.mini-grid--stack .mini:nth-child(4n+4) { background: var(--paper-2); }
 .mini-grid--stack .mini > * { grid-column: 1; }
 .mini-grid--stack .mini::before {
   counter-increment: mini; content: counter(mini, decimal-leading-zero);
