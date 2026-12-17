@@ -1082,3 +1082,5 @@ section > .photo-grid + * { margin-top: 2.5rem; }
 }
 .email-pop a:hover, .email-pop button:hover, .email-pop a:focus-visible, .email-pop button:focus-visible { background: var(--accent-light); color: var(--accent); outline: none; }
 [data-theme="dark"] .email-pop { box-shadow: 0 12px 32px rgba(0, 0, 0, .5); }
+.case-figure--tall { grid-row: span 2; }
+@media (max-width: 820px) { .case-figure--tall { grid-row: auto; } }
